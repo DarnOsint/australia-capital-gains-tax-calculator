@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capital Gains Tax Calculator Australia 2025 | Property and Shares CGT Tool</title>
+  <meta name="description" content="Free Australian Capital Gains Tax calculator for 2025-26. Calculate CGT on property, shares, crypto and other assets. Includes 50% discount, main residence exemption, and marginal tax rates." />
+  <meta name="keywords" content="capital gains tax calculator australia, CGT calculator 2025, property CGT australia, shares CGT calculator, australian tax calculator, 50% CGT discount, main residence exemption" />
+  <meta name="author" content="DarnOsint" />
+  <meta property="og:title" content="Capital Gains Tax Calculator Australia 2025 | Property and Shares CGT Tool" />
+  <meta property="og:description" content="Free Australian CGT calculator covering property, shares, crypto. Includes 50% discount, main residence exemption, and 2025-26 marginal rates." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://DarnOsint.github.io/australia-capital-gains-tax-calculator" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Capital Gains Tax Calculator Australia 2025" />
+  <meta name="twitter:description" content="Free CGT calculator for Australian property, shares and crypto. 2025-26 tax rates." />
+  <link rel="canonical" href="https://DarnOsint.github.io/australia-capital-gains-tax-calculator" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-flag">🇦🇺</div>
+      <div>
+        <h1 class="site-title">Australian CGT Calculator</h1>
+        <p class="site-subtitle">Capital Gains Tax — 2025–26 Financial Year</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Donate Banner -->
+    <div class="donate-banner">
+      <span class="donate-heart">💖</span>
+      <span>This tool is <strong>100% free</strong>. If it saved you time or money, please consider a small donation to keep it running!</span>
+      <button class="donate-btn" onclick="document.getElementById('donate-modal').classList.add('open')">Donate</button>
+    </div>
+
+    <!-- Donate Modal -->
+    <div id="donate-modal" class="modal-overlay" onclick="if(event.target===this)this.classList.remove('open')">
+      <div class="modal-box">
+        <button class="modal-close" onclick="document.getElementById('donate-modal').classList.remove('open')">&times;</button>
+        <h2 class="modal-title">💖 Support This Free Tool</h2>
+        <p class="modal-desc">Your donation keeps this project free for everyone. Thank you! 🙏</p>
+        <div class="crypto-entry">
+          <div class="crypto-label"><span class="crypto-icon">₿</span> Bitcoin (BTC)</div>
+          <div class="crypto-addr" id="btc-addr">bc1pzwa89e05x3ym25729tdduc0t77ktpe2xf24mwlw6ryamx3dz6v9q478eul</div>
+          <button class="copy-btn" onclick="copyAddr('btc-addr', this)">Copy</button>
+        </div>
+        <div class="crypto-entry">
+          <div class="crypto-label"><span class="crypto-icon">◎</span> Solana (SOL)</div>
+          <div class="crypto-addr" id="sol-addr">DScse4Skd1JpW3sc7RrdMeJdZVkUpXw6X98B28Uv9Gmp</div>
+          <button class="copy-btn" onclick="copyAddr('sol-addr', this)">Copy</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="layout">
+      <!-- LEFT PANEL: Inputs -->
+      <section class="card input-panel">
+        <h2 class="section-title">Asset Details</h2>
+
+        <!-- Asset Type -->
+        <div class="form-group">
+          <label class="form-label">Asset Type</label>
+          <div class="asset-grid">
+            <label class="asset-card selected" data-value="property">
+              <input type="radio" name="assetType" value="property" checked hidden />
+              <span class="asset-icon">🏠</span>
+              <span class="asset-name">Property</span>
+            </label>
+            <label class="asset-card" data-value="shares">
+              <input type="radio" name="assetType" value="shares" hidden />
+              <span class="asset-icon">📈</span>
+              <span class="asset-name">Shares</span>
+            </label>
+            <label class="asset-card" data-value="crypto">
+              <input type="radio" name="assetType" value="crypto" hidden />
+              <span class="asset-icon">🪙</span>
+              <span class="asset-name">Crypto</span>
+            </label>
+            <label class="asset-card" data-value="other">
+              <input type="radio" name="assetType" value="other" hidden />
+              <span class="asset-icon">📦</span>
+              <span class="asset-name">Other</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Residency -->
+        <div class="form-group toggle-row">
+          <span class="form-label">Australian Tax Resident?</span>
+          <label class="toggle">
+            <input type="checkbox" id="isResident" checked />
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+          <span class="toggle-label" id="residentLabel">Yes</span>
+        </div>
+
+        <!-- Main Residence (property only) -->
+        <div class="form-group toggle-row" id="mainResidenceRow">
+          <span class="form-label">Main / Primary Residence?</span>
+          <label class="toggle">
+            <input type="checkbox" id="isMainResidence" />
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+          <span class="toggle-label" id="mainResLabel">No</span>
+        </div>
+
+        <!-- Partial residence period -->
+        <div class="form-group" id="partialResidenceGroup" style="display:none;">
+          <label class="form-label" for="daysMainResidence">Days Used as Main Residence</label>
+          <div class="input-wrap">
+            <input type="number" id="daysMainResidence" class="form-input" placeholder="e.g. 365" min="0" />
+            <span class="input-suffix">days</span>
+          </div>
+          <p class="field-hint">Enter the number of days the property was your main residence. Total days owned will be calculated from dates below. Leave blank for full exemption.</p>
+        </div>
+
+        <hr class="divider" />
+        <h3 class="subsection-title">Purchase Details</h3>
+
+        <div class="form-group">
+          <label class="form-label" for="purchasePrice">Purchase Price</label>
+          <div class="input-wrap">
+            <span class="input-prefix">$</span>
+            <input type="number" id="purchasePrice" class="form-input" placeholder="0.00" min="0" step="0.01" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="stampDuty">Stamp Duty</label>
+          <div class="input-wrap">
+            <span class="input-prefix">$</span>
+            <input type="number" id="stampDuty" class="form-input" placeholder="0.00" min="0" step="0.01" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="purchaseLegal">Purchase Legal Fees</label>
+          <div class="input-wrap">
+            <span class="input-prefix">$</span>
+            <input type="number" id="purchaseLegal" class="form-input" placeholder="0.00" min="0" step="0.01" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="purchaseOther">Other Purchase Costs <span class="optional">(inspections, brokerage, etc.)</span></label>
+          <div class="input-wrap">
+            <span class="input-prefix">$</span>
+            <input type="number" id="purchaseOther" class="form-input" placeholder="0.00" min="0" step="0.01" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="capitalImprovements">Capital Improvements <span class="optional">(renovations, additions)</span></label>
+          <div class="input-wrap">
+            <span class="input-prefix">$</span>
+            <input type="number" id="capitalImprovements" class="form-input" placeholder="0.00" min="0" step="0.01" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="purchaseDate">Purchase Date</label>
+          <input type="date" id="purchaseDate" class="form-input date-input" />
+        </div>
+
+        <hr class="divider" />
+        <h3 class="subsection-title">Sale Details</h3>
+
+        <div class="form-group">
+          <label class="form-label" for="salePrice">Sale Price</label>
+          <div class="input-wrap">
+            <span class="input-prefix">$</span>
+            <input type="number" id="salePrice" class="form-input" placeholder="0.00" min="0" step="0.01" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="agentCommission">Agent Commission</label>
+          <div class="input-wrap">
+            <span class="input-prefix">$</span>
+            <input type="number" id="agentCommission" class="form-input" placeholder="0.00" min="0" step="0.01" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="saleLegal">Sale Legal Fees</label>
+          <div class="input-wrap">
+            <span class="input-prefix">$</span>
+            <input type="number" id="saleLegal" class="form-input" placeholder="0.00" min="0" step="0.01" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="saleOther">Other Sale Costs <span class="optional">(advertising, brokerage, etc.)</span></label>
+          <div class="input-wrap">
+            <span class="input-prefix">$</span>
+            <input type="number" id="saleOther" class="form-input" placeholder="0.00" min="0" step="0.01" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="saleDate">Sale Date</label>
+          <input type="date" id="saleDate" class="form-input date-input" />
+        </div>
+
+        <hr class="divider" />
+        <h3 class="subsection-title">Income & Losses</h3>
+
+        <div class="form-group">
+          <label class="form-label" for="otherIncome">Other Taxable Income This Year <span class="optional">(salary, wages, rental, etc.)</span></label>
+          <div class="input-wrap">
+            <span class="input-prefix">$</span>
+            <input type="number" id="otherIncome" class="form-input" placeholder="0.00" min="0" step="0.01" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="capitalLosses">Prior Year Capital Losses to Apply <span class="optional">(carried forward)</span></label>
+          <div class="input-wrap">
+            <span class="input-prefix">$</span>
+            <input type="number" id="capitalLosses" class="form-input" placeholder="0.00" min="0" step="0.01" />
+          </div>
+        </div>
+
+        <button class="calc-btn" id="calcBtn" onclick="calculate()">
+          <span>Calculate CGT</span>
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </section>
+
+      <!-- RIGHT PANEL: Results -->
+      <section class="card results-panel" id="resultsPanel">
+        <div class="results-placeholder" id="resultsPlaceholder">
+          <div class="placeholder-icon">🧮</div>
+          <p>Enter your asset details on the left and click <strong>Calculate CGT</strong> to see your results.</p>
+        </div>
+
+        <div id="resultsContent" style="display:none;">
+
+          <!-- Summary Cards -->
+          <div class="summary-cards" id="summaryCards"></div>
+
+          <!-- Breakdown -->
+          <div class="breakdown-section" id="breakdownSection"></div>
+
+          <!-- Tax Ladder -->
+          <div class="tax-ladder-section" id="taxLadderSection"></div>
+
+          <!-- Disclaimer -->
+          <div class="result-disclaimer">
+            <strong>Disclaimer:</strong> This calculator provides an estimate for general guidance only. It is not tax advice. Consult a registered tax agent for advice specific to your situation. Rates based on ATO 2025–26 figures.
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+    <!-- How It Works -->
+    <section class="card info-section">
+      <h2 class="section-title">How Australian CGT Works</h2>
+      <div class="info-grid">
+        <div class="info-block">
+          <div class="info-num">1</div>
+          <h3>Calculate Your Capital Gain</h3>
+          <p>Subtract your <strong>cost base</strong> (purchase price + stamp duty + legal fees + improvements) and <strong>sale costs</strong> from your <strong>sale price</strong>. The result is your gross capital gain (or loss).</p>
+        </div>
+        <div class="info-block">
+          <div class="info-num">2</div>
+          <h3>Apply Losses &amp; Exemptions</h3>
+          <p>Deduct any <strong>capital losses</strong> (current year or carried forward) from your gain. If you qualify for the <strong>main residence exemption</strong>, your gain is reduced proportionally or eliminated.</p>
+        </div>
+        <div class="info-block">
+          <div class="info-num">3</div>
+          <h3>50% CGT Discount</h3>
+          <p>If you held the asset for <strong>12 months or more</strong> and are an <strong>Australian tax resident</strong>, only <strong>50%</strong> of your net capital gain is included in your taxable income.</p>
+        </div>
+        <div class="info-block">
+          <div class="info-num">4</div>
+          <h3>Add to Taxable Income</h3>
+          <p>Your net capital gain is added to your other income (salary, rent, etc.). The combined total is taxed using the <strong>2025–26 marginal tax brackets</strong> plus 2% Medicare levy.</p>
+        </div>
+      </div>
+
+      <div class="tax-table-wrap">
+        <h3 class="subsection-title" style="margin-top:1.5rem">2025–26 Marginal Tax Rates</h3>
+        <table class="tax-table">
+          <thead>
+            <tr><th>Taxable Income</th><th>Rate</th><th>Tax on Bracket</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>$0 – $18,200</td><td>0%</td><td>Nil</td></tr>
+            <tr><td>$18,201 – $45,000</td><td>19%</td><td>19c per $1 over $18,200</td></tr>
+            <tr><td>$45,001 – $135,000</td><td>32.5%</td><td>$5,092 + 32.5c per $1 over $45,000</td></tr>
+            <tr><td>$135,001 – $190,000</td><td>37%</td><td>$34,342 + 37c per $1 over $135,000</td></tr>
+            <tr><td>$190,001+</td><td>45%</td><td>$54,682 + 45c per $1 over $190,000</td></tr>
+          </tbody>
+        </table>
+        <p class="table-note">Plus 2% Medicare Levy on total taxable income. Low Income Tax Offset (LITO) not included for simplicity.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Built by <a href="https://github.com/DarnOsint" target="_blank" rel="noopener">DarnOsint</a> &mdash; MIT License &mdash; Free forever</p>
+      <p class="footer-links">
+        <a href="https://github.com/DarnOsint/australia-capital-gains-tax-calculator" target="_blank" rel="noopener">GitHub</a>
+        &middot;
+        <a href="https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax" target="_blank" rel="noopener">ATO CGT Guide</a>
+        &middot;
+        <a href="#" onclick="document.getElementById('donate-modal').classList.add('open');return false;">Donate</a>
+      </p>
+      <p class="footer-disclaimer">Not financial advice. For general information only. Always consult a registered tax agent.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
